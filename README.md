@@ -19,6 +19,7 @@ marca, o atualizador — fica no repositório dele.
 | `ia-local` | O runtime e os modelos de IA local (ONNX) |
 | `preenchimento` | O preenchimento por IA (LaMa) |
 | `*-web` | `conversao-web`, `fotolivro-web`, `raw-web`, `revelacao-web`, `tela-do-cliente-web`: os mesmos motores para o navegador (wasm-bindgen) |
+| `nucleo-movel` | O motor de revelação em Kotlin e Swift, por UniFFI, para os apps nativos de celular |
 
 Nasceu em 18/out/2026 do VintageLightbox (`crates/` e `vendor/rawler`), com o histórico de cada arquivo
 preservado (`git filter-repo`).
@@ -86,7 +87,7 @@ receber como argumento (`scripts/construir-fotolivro.sh ../photokads-plataforma/
 | Etapa | O que garante |
 |---|---|
 | `cargo fmt --check` | o formato da casa |
-| `cargo clippy -D warnings` | nativo e `wasm32`; lints do workspace: sem `unsafe`, sem `dbg!`, `todo!` e `unimplemented!` |
+| `cargo clippy -D warnings` | nativo e `wasm32`; lints do workspace: sem `unsafe` (só o código que o UniFFI gera no `nucleo-movel`), sem `dbg!`, `todo!` e `unimplemented!` |
 | `cargo test --workspace` | unidade, integração e doc-tests |
 | `cargo doc -D warnings` | nenhum link quebrado nem item privado citado na documentação pública |
 | `cargo deny check` | licenças permitidas, nenhuma vulnerabilidade conhecida (RustSec), só o crates.io como fonte |

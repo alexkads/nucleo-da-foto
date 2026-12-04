@@ -1,5 +1,19 @@
 # Changelog
 
+## Próxima versão
+
+Sem mudança na foto que sai nem na API que existe.
+
+### O motor nos celulares
+
+- `nucleo-movel` (novo): o `revelacao-core` e o `foto-codec` em Kotlin e Swift, por UniFFI. Abre o
+  motor com os limites do aparelho (Vulkan ou Metal, depois OpenGL), devolve a prévia enquadrada em
+  RGBA, em rascunho enquanto o dedo arrasta e inteira quando solta, e o JPEG final pelo caminho do
+  desktop. `scripts/construir-movel.sh` monta o AAR e o XCFramework. Num Samsung A20, 65 ms por
+  rascunho e 7,3 s para salvar 24 MP (ver o README do crate).
+- `revelacao-core`: **`Motor::soltar_recursos`** solta as texturas das fotos já reveladas. No celular,
+  os cinco tamanhos que o motor guarda deixavam centenas de megabytes presos depois de salvar.
+
 ## v0.1.4 — 29/out/2026
 
 Sem mudança no arquivo que sai: só um caminho novo, para a tela. Troque a tag e compile.

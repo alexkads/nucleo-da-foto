@@ -1024,6 +1024,19 @@ impl Motor {
         self.medidas
     }
 
+    /// Solta as texturas e os buffers das fotos já reveladas.
+    ///
+    /// O motor guarda os recursos dos cinco últimos tamanhos, para trocar de
+    /// foto sem criar tudo de novo. No desktop isso é barato; num celular, a
+    /// memória de vídeo é a mesma dos apps, e uma foto de 24 MP deixa centenas
+    /// de megabytes presos depois de salva. A próxima revelação recria o que
+    /// precisar e sai igual.
+    pub fn soltar_recursos(&mut self) {
+        self.cache.clear();
+        // A liberação só acontece quando o dispositivo é consultado.
+        self.dispositivo.poll(wgpu::Maintain::Poll);
+    }
+
     /// Se este adaptador desenha máscara — ver [`ErroDeMascara::SemSuporte`].
     pub fn mascaras_suportadas(&self) -> bool {
         self.mascaras_suportadas
