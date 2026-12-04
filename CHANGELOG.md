@@ -1,6 +1,6 @@
 # Changelog
 
-## Próxima versão
+## v0.1.5 — 04/dez/2026
 
 Sem mudança na foto que sai nem na API que existe.
 

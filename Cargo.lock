@@ -572,7 +572,7 @@ checksum = "a6ef517f0926dd24a1582492c791b6a4818a4d94e789a334894aa15b0d12f55c"
 
 [[package]]
 name = "conversao-web"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "console_error_panic_hook",
  "foto-codec",
@@ -790,7 +790,7 @@ dependencies = [
 
 [[package]]
 name = "editor-core"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "image",
  "kurbo",
@@ -994,14 +994,14 @@ checksum = "aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b"
 
 [[package]]
 name = "foto-codec"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "image",
 ]
 
 [[package]]
 name = "fotolivro"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "foto-codec",
  "image",
@@ -1010,7 +1010,7 @@ dependencies = [
 
 [[package]]
 name = "fotolivro-web"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "console_error_panic_hook",
  "foto-codec",
@@ -1473,7 +1473,7 @@ dependencies = [
 
 [[package]]
 name = "ia-local"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "directories",
  "ort",
@@ -2212,7 +2212,7 @@ dependencies = [
 
 [[package]]
 name = "nucleo-movel"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "foto-codec",
  "image",
@@ -2643,7 +2643,7 @@ checksum = "4a6394b9e965e73d0a289ee54f589087e2c676aedf60885baf52c76b771e4958"
 
 [[package]]
 name = "preenchimento"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "ia-local",
  "image",
@@ -2774,7 +2774,7 @@ checksum = "a611d15b50743feb4c76b7d03edcb0e64f399c26961e4efe6975bc398be6aa3d"
 
 [[package]]
 name = "raw-codec"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "image",
  "memchr",
@@ -2783,7 +2783,7 @@ dependencies = [
 
 [[package]]
 name = "raw-web"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "console_error_panic_hook",
  "raw-codec",
@@ -2867,7 +2867,7 @@ dependencies = [
 
 [[package]]
 name = "recuperacao-core"
-version = "0.1.4"
+version = "0.1.5"
 
 [[package]]
 name = "redox_syscall"
@@ -2896,7 +2896,7 @@ checksum = "19b30a45b0cd0bcca8037f3d0dc3421eaf95327a17cad11964fb8179b4fc4832"
 
 [[package]]
 name = "revelacao-core"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "bytemuck",
  "foto-codec",
@@ -2913,7 +2913,7 @@ dependencies = [
 
 [[package]]
 name = "revelacao-web"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "console_error_panic_hook",
  "foto-codec",
@@ -3366,7 +3366,7 @@ checksum = "8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 
 [[package]]
 name = "tela-do-cliente-web"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "bytemuck",
  "console_error_panic_hook",
@@ -3949,7 +3949,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 
 [[package]]
 name = "visualizador-pdf"
-version = "0.1.4"
+version = "0.1.5"
 dependencies = [
  "fotolivro",
  "hayro",
