@@ -4251,6 +4251,23 @@ mod testes {
         );
     }
 
+    /// Soltar os recursos não muda a foto: a próxima revelação recria o que
+    /// precisa e sai igual, byte a byte.
+    #[test]
+    fn soltar_os_recursos_esvazia_o_cache_e_a_foto_sai_igual() {
+        let mut motor = motor_pronto();
+        let ajustes = Ajustes {
+            exposure: 0.5,
+            contrast: 1.2,
+            ..Default::default()
+        };
+        let antes = revelar_e_colher(&mut motor, cinza(16, 90), ajustes);
+        assert!(!motor.cache.is_empty());
+        motor.soltar_recursos();
+        assert!(motor.cache.is_empty());
+        assert_eq!(revelar_e_colher(&mut motor, cinza(16, 90), ajustes), antes);
+    }
+
     /// O motor de compute não desenha em alvo alheio, e diz isso com `None`.
     #[test]
     fn o_compute_nao_desenha_em_alvo_de_quem_chama() {
