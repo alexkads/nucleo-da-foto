@@ -1024,6 +1024,19 @@ impl Motor {
         self.medidas
     }
 
+    /// Solta as texturas e os buffers das fotos já reveladas.
+    ///
+    /// O motor guarda os recursos dos cinco últimos tamanhos, para trocar de
+    /// foto sem criar tudo de novo. No desktop isso é barato; num celular, a
+    /// memória de vídeo é a mesma dos apps, e uma foto de 24 MP deixa centenas
+    /// de megabytes presos depois de salva. A próxima revelação recria o que
+    /// precisar e sai igual.
+    pub fn soltar_recursos(&mut self) {
+        self.cache.clear();
+        // A liberação só acontece quando o dispositivo é consultado.
+        self.dispositivo.poll(wgpu::Maintain::Poll);
+    }
+
     /// Se este adaptador desenha máscara — ver [`ErroDeMascara::SemSuporte`].
     pub fn mascaras_suportadas(&self) -> bool {
         self.mascaras_suportadas
@@ -4236,6 +4249,23 @@ mod testes {
             grosso < fino,
             "grão de cinco pixels tinha de ter menos contraste entre vizinhos              que o de um pixel — saiu {grosso} contra {fino}"
         );
+    }
+
+    /// Soltar os recursos não muda a foto: a próxima revelação recria o que
+    /// precisa e sai igual, byte a byte.
+    #[test]
+    fn soltar_os_recursos_esvazia_o_cache_e_a_foto_sai_igual() {
+        let mut motor = motor_pronto();
+        let ajustes = Ajustes {
+            exposure: 0.5,
+            contrast: 1.2,
+            ..Default::default()
+        };
+        let antes = revelar_e_colher(&mut motor, cinza(16, 90), ajustes);
+        assert!(!motor.cache.is_empty());
+        motor.soltar_recursos();
+        assert!(motor.cache.is_empty());
+        assert_eq!(revelar_e_colher(&mut motor, cinza(16, 90), ajustes), antes);
     }
 
     /// O motor de compute não desenha em alvo alheio, e diz isso com `None`.

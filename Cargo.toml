@@ -31,6 +31,8 @@ members = [
     "crates/raw-web",
     "crates/revelacao-web",
     "crates/tela-do-cliente-web",
+    # A ponte para os apps nativos de celular (scripts/construir-movel.sh).
+    "crates/nucleo-movel",
 ]
 # O rawler vendorizado (o RAW em Rust puro, com o DNG com perdas) é dependência
 # por caminho do `raw-codec`, não membro: os testes dele pedem dev-dependências
@@ -62,6 +64,8 @@ tempfile = "3.8"
 # Os lints de todo crate (`[lints] workspace = true` em cada um).
 [workspace.lints.rust]
 # Nenhum crate do núcleo precisa de `unsafe`; o que precisar, discute antes.
+# A exceção é o `nucleo-movel`, e só pelo código que o UniFFI gera: ele repete
+# esta tabela com o `unsafe_code` liberado.
 unsafe_code = "forbid"
 unused_must_use = "deny"
 

@@ -1,0 +1,12 @@
+# Como o Kotlin e o Swift gerados se apresentam a quem os usa.
+[bindings.kotlin]
+package_name = "io.github.alexkads.nucleo"
+cdylib_name = "nucleo_movel"
+# Solta o motor pelo `Cleaner` do Android quando o app esquece do `close()`.
+android = true
+android_cleaner = true
+
+[bindings.swift]
+module_name = "NucleoDaFoto"
+ffi_module_name = "NucleoDaFotoFFI"
+ffi_module_filename = "NucleoDaFotoFFI"
